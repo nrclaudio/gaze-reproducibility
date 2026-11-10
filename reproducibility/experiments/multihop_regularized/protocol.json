@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "purpose": "Reference GAZE recipe with a multi-hop readout, as the candidate main model.",
+  "seed": 42,
+  "architectures": [
+    "relational_full_multihop"
+  ],
+  "labels": {
+    "relational_full": "GAZE + biochemical regularization",
+    "relational_mcr_multihop": "GAZE + multi-hop readout",
+    "relational_full_multihop": "GAZE + biochemical regularization + multi-hop readout"
+  },
+  "definition": {
+    "description": "GAZE + biochemical regularization with 2-hop MCR (reference recipe; only the readout changes)",
+    "config_method": "feature_combo",
+    "config_arg": [
+      "residual_connections",
+      "cross_modal_attention",
+      "mcr_multihop",
+      "flux_messages",
+      "mass_balance_projection"
+    ],
+    "custom_settings": {
+      "layer_type": "Relational",
+      "structural_loss_weight": 1.0
+    },
+    "training_settings": {
+      "mask_target_smiles": 0.5
+    },
+    "expected_improvement": "Multi-hop readout calibration with reaction outputs and biochemical losses retained"
+  },
+  "targets": 49,
+  "new_fits": 49,
+  "reused_full_model_fits": 49,
+  "max_gpus": 8,
+  "hours_per_fit": 12,
+  "training_gpu_hour_ceiling": 588,
+  "full_protocol": "Identical frozen inputs, graph, sample splits, code, initialization rule and two-phase selection/refit procedure as the 20261102_architecture49 run.",
+  "architecture_policy": "The reference recipe (relational_full) with mcr replaced by mcr_multihop; balance/correlation/variance weights 0.5/0.1/1.0; SMILES mask 0.5.",
+  "comparison": "Per-target R2 and Spearman against relational_full (reused) and relational_mcr_multihop (architecture run), on identical observed masks.",
+  "reporting": "One seed on all 49 fixed targets. No p-values.",
+  "existing_results_modified": false,
+  "other_experiments_retrained": false
+}

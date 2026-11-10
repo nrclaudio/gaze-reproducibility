@@ -1,0 +1,93 @@
+[
+  {
+    "index": 0,
+    "id": "cv_fold0_relational_mcr_multihop_s42",
+    "kind": "cv",
+    "split": "fold0",
+    "fold": 0,
+    "variant": "relational_mcr_multihop",
+    "seed": 42,
+    "excluded_target_nodes": []
+  },
+  {
+    "index": 1,
+    "id": "cv_fold1_relational_mcr_multihop_s42",
+    "kind": "cv",
+    "split": "fold1",
+    "fold": 1,
+    "variant": "relational_mcr_multihop",
+    "seed": 42,
+    "excluded_target_nodes": []
+  },
+  {
+    "index": 2,
+    "id": "cv_fold2_relational_mcr_multihop_s42",
+    "kind": "cv",
+    "split": "fold2",
+    "fold": 2,
+    "variant": "relational_mcr_multihop",
+    "seed": 42,
+    "excluded_target_nodes": []
+  },
+  {
+    "index": 3,
+    "id": "cv_fold3_relational_mcr_multihop_s42",
+    "kind": "cv",
+    "split": "fold3",
+    "fold": 3,
+    "variant": "relational_mcr_multihop",
+    "seed": 42,
+    "excluded_target_nodes": []
+  },
+  {
+    "index": 4,
+    "id": "cv_fold4_relational_mcr_multihop_s42",
+    "kind": "cv",
+    "split": "fold4",
+    "fold": 4,
+    "variant": "relational_mcr_multihop",
+    "seed": 42,
+    "excluded_target_nodes": []
+  },
+  {
+    "index": 5,
+    "id": "external_relational_mcr_multihop_s42",
+    "kind": "external",
+    "split": "external",
+    "mode": "cohort",
+    "variant": "relational_mcr_multihop",
+    "seed": 42,
+    "excluded_target_nodes": []
+  },
+  {
+    "index": 6,
+    "id": "external_targets_relational_mcr_multihop_s42",
+    "kind": "external",
+    "split": "external",
+    "mode": "cohort_plus_targets",
+    "variant": "relational_mcr_multihop",
+    "seed": 42,
+    "excluded_target_nodes": [
+      104,
+      199,
+      211,
+      231,
+      240,
+      309,
+      310,
+      312,
+      477,
+      768,
+      871,
+      1057,
+      1439,
+      1508,
+      1594,
+      1758,
+      2199,
+      2342,
+      2582,
+      2956
+    ]
+  }
+]

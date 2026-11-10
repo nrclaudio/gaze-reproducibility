@@ -1,8 +1,8 @@
 {
-  "version": "v2026.11.02",
-  "filename": "gaze-artifacts-v2026.11.02.tar.gz",
-  "url": "https://github.com/nrclaudio/gaze-reproducibility/releases/download/v2026.11.02.1/gaze-artifacts-v2026.11.02.tar.gz",
-  "sha256": "7802b698a26454726c3effe12848a38b38e61b5c485ad550c7a5b34ed4852154",
-  "bytes": 214722784,
-  "code_version": "v2026.11.02.1"
+  "version": "v2026.11.11",
+  "filename": "gaze-artifacts-v2026.11.11.tar.gz",
+  "url": "https://github.com/nrclaudio/gaze-reproducibility/releases/download/v2026.11.11/gaze-artifacts-v2026.11.11.tar.gz",
+  "sha256": "740d425a4dabb1792d3e1515259d275719fda6570543b7fdbb487624056b6632",
+  "bytes": 392444420,
+  "code_version": "v2026.11.11"
 }

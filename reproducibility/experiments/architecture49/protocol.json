@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "purpose": "Matched 49-target architecture comparison for Figure 2, Table 2 and the supplementary architecture waterfall.",
+  "seed": 42,
+  "architectures": [
+    "baseline_legacy",
+    "relational_core",
+    "relational_residuals",
+    "relational_mcr",
+    "relational_attention",
+    "relational_core_gpe",
+    "relational_mcr_multihop",
+    "relational_mcr_multihop_gpe",
+    "relational_full",
+    "relational_full_plus"
+  ],
+  "figure_architectures": [
+    "baseline_legacy",
+    "relational_core",
+    "relational_mcr",
+    "relational_full"
+  ],
+  "labels": {
+    "baseline_legacy": "Homogeneous GATv2",
+    "relational_core": "Bipartite message passing",
+    "relational_residuals": "+ residual connections",
+    "relational_mcr": "GAZE",
+    "relational_attention": "Cross-modal attention without MCR",
+    "relational_core_gpe": "Bipartite GNN + GPE (no MCR)",
+    "relational_mcr_multihop": "GAZE + multi-hop readout",
+    "relational_mcr_multihop_gpe": "GAZE + multi-hop readout + GPE",
+    "relational_full": "GAZE + biochemical regularization",
+    "relational_full_plus": "GAZE + regularization + multi-hop + GPE"
+  },
+  "targets": 49,
+  "new_fits": 441,
+  "reused_full_model_fits": 49,
+  "max_gpus": 8,
+  "hours_per_fit": 12,
+  "training_gpu_hour_ceiling": 5292,
+  "full_protocol": "Same frozen RNA/metabolite input, graph, sample splits, corrected code and other-target validation-MSE selection as the completed 49-target full model. Reinitialize and refit on all867 samples; held target labels remain excluded in both phases.",
+  "optimization": "Adam lr0.001, weight decay0.0005, batch4, accumulation4, cosine T_max300, phase1 maximum300 epochs and patience20; phase2 uses the selected duration.",
+  "architecture_policy": "Preserve the ten original configuration recipes, including their feature flags, structural loss and SMILES-mask settings. Full models use the fixed balance/correlation/variance weights0.5/0.1/1.0. Shared tensors use the completed full-model seed initialization.",
+  "corrected_label": "relational_core has MCR disabled in the original recipe; label it Bipartite message passing rather than Bipartite + MCR.",
+  "annotations": "49 source-supported historical targets; androsterone excluded because only its sulfate is measured. The training inputs retain the historical sulfate-to-parent assignment for other-target supervision. The corrected training MuData is deliberately not used. Galactose is retained with an identifier qualification. These are source-annotation decisions, not mass-spectral validation. One seed, fixed graph, not independent cohort validation.",
+  "reporting": "One seed on all49 fixed targets. Pooled per-target R2 and Spearman using the identical observed masks; all configurations must be complete before replacement figures/tables are generated. No p-values. Plot style, curves, colors, baseline ordering rule and linear y-axis are retained.",
+  "existing_results_modified": false,
+  "other_experiments_retrained": false
+}

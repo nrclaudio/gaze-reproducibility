@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "purpose": "GAZE with the multi-hop readout as the main model, refitted where held-out sample predictions are needed.",
+  "variant": "relational_mcr_multihop",
+  "label": "GAZE + multi-hop readout",
+  "definition": {
+    "description": "Level 4 with 2-hop MCR (extends receptive field)",
+    "config_method": "feature_combo",
+    "config_arg": [
+      "residual_connections",
+      "cross_modal_attention",
+      "mcr_multihop"
+    ],
+    "custom_settings": {
+      "layer_type": "Relational",
+      "structural_loss_weight": 1.0
+    },
+    "training_settings": {
+      "mask_target_smiles": 0.5
+    },
+    "expected_improvement": "Extended receptive field for isolated metabolites via multi-hop attention"
+  },
+  "seed": 42,
+  "fits": 7,
+  "cross_validation": "The five sample folds, inner validation subsets and scoring of 20261102_pathway_cv, unchanged; only the architecture differs.",
+  "transfer": "The 615 development, 220 RC18/RC20 and 32 excluded samples of the earlier transfer fits, and the same 20 withheld metabolites; scored per cohort as in that review.",
+  "selection": "Epochs selected by validation prediction MSE, then a fresh model refitted on all training samples for that number of epochs, as in the LOMO runs.",
+  "initialization": {
+    "reference_parameter_sha256": "4df60138175439e371c4d53f669e1d611f201005c5f7caf532f66a4ba831e2e4",
+    "model_parameter_sha256": "f97869d3953120619a2eab28701079a4c377e05770b635df8b9373181c3027b8",
+    "note": "Identical initial weights to the 49 multi-hop LOMO fits."
+  },
+  "examples": [
+    "NNMT|1-methylnicotinamide",
+    "ODC1|putrescine",
+    "SRM|spermidine",
+    "GSR|glutathione, oxidized (GSSG)",
+    "HPRT1|hypoxanthine"
+  ],
+  "max_gpus": 7,
+  "hours_per_fit": 24,
+  "training_gpu_hour_ceiling": 168,
+  "existing_results_modified": false
+}

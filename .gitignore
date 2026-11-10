@@ -163,6 +163,8 @@ tmp_lomo_scripts/
 /reproducibility/experiments/*/recovery_*/
 /reproducibility/external/artifacts/
 /reproducibility/external/runs/
+/reproducibility/external/regularized/runs/
+/reproducibility/experiments/*/reused/
 /reproducibility/manuscript_data/
 /reproducibility/release_manifest.json
 /reproducibility/downloads/

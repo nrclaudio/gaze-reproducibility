@@ -12,7 +12,7 @@ Steps 1–3 run on a computer with Python 3.12 and Git. They do not require ALIC
 For a new copy, run:
 
 ```bash
-git clone --branch v2026.11.02.1 https://github.com/nrclaudio/gaze-reproducibility.git
+git clone --branch v2026.11.11 https://github.com/nrclaudio/gaze-reproducibility.git
 cd gaze-reproducibility
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -29,7 +29,7 @@ The first two commands download the code and enter its folder. The next three cr
 python reproducibility/download.py
 ```
 
-This downloads about **215 MB** and places the files under `reproducibility/`. It also checks that the download is intact. It finishes with:
+This downloads about **390 MB** and places the files under `reproducibility/`. It also checks that the download is intact. It finishes with:
 
 ```text
 Artifacts extracted. Run: python reproducibility/verify.py --replay
@@ -52,15 +52,17 @@ At the end, it prints the checks and saves them in **`verification.json`**, in t
 
 | Check | Expected result |
 |---|---:|
-| GAZE completed fit records checked | 170 |
-| Metabolites in the full-model LOMO evaluation | 49 |
-| GAZE median LOMO Spearman correlation | approximately 0.523 |
-| UnitedMet median correlation on the same 49 targets | approximately 0.115 |
-| Targets where GAZE has higher correlation | 40 |
-| Ablation summaries checked, counting each seed separately | 42 |
-| Sample/model combinations checked using the supplied weights | 12 |
+| Architecture comparison (Table 2): configurations, fits | 11, 490 |
+| Main model (GAZE with the multi-hop readout): LOMO targets | 49 |
+| Main model: median LOMO Spearman correlation, median R² | approximately 0.571, 0.491 |
+| UnitedMet median correlation on the same 49 targets; targets where GAZE is higher | approximately 0.115; 39 |
+| Main-model ablations (Tables 3 and 4): fits, per-seed summaries | 54, 18 |
+| Five-fold cross-validation: samples predicted once, scored metabolites, pathways | 867, 311, 75 |
+| Main model, RC18 and RC20: median Spearman correlation | approximately −0.0004 and 0.033 |
+| GAZE with biochemical regularization: fits, median LOMO Spearman correlation | 170, approximately 0.523 |
+| Sample/model combinations checked using the supplied weights | 12 for each of the two models |
 
-A successful run reaches the final report without a traceback. The calculation uses the supplied predictions; it does not repeat all 170 training fits. The model check uses the two released external-validation models. Individual GAZE LOMO weights are not in the archive.
+The report lists these under `main_model`, `table2_*`, `main_model_ablation_*`, `cross_validation_*` and `regularized_model`. A successful run reaches the final report without a traceback. The calculation uses the supplied predictions; it does not repeat the training fits. The model check uses the released external-validation models. Individual GAZE LOMO weights are not in the archive.
 
 **You can stop here if your aim is to check the reported results.** The numerical tables behind the figures are in `reproducibility/manuscript_data/`.
 
@@ -69,7 +71,7 @@ A successful run reaches the final report without a traceback. The calculation u
 First install the GAZE inference package in the same activated environment:
 
 ```bash
-python -m pip install --no-deps 'git+https://github.com/nrclaudio/GAZE.git@v0.2.1'
+python -m pip install --no-deps 'git+https://github.com/nrclaudio/GAZE.git@v0.2.2'
 ```
 
 The following example uses RNA from the first two samples in the supplied data. It loads the trained model, makes predictions and writes **`example_predictions.csv`**. Metabolite measurements are not passed to the predictor. This demonstrates how to use the model; the external-validation check is performed in step 3.
@@ -106,14 +108,18 @@ For your own RNA data, replace `rna_table` with a pandas table containing sample
 
 ### Which model does this use?
 
-The example explicitly selects `cohort`: the CAMP model trained on 615 samples, excluding RC18 and RC20. It demonstrates a model used in external validation; it is not a selection of the best model across experiments. These are the two final external-validation model files, relative to the repository folder:
+The example explicitly selects `cohort`: the main model, GAZE with the multi-hop readout, trained on 615 CAMP samples excluding RC18 and RC20. It demonstrates a model used in external validation; it is not a selection of the best model across experiments. In those cohorts no method, including this one, predicted metabolite abundances meaningfully, so treat predictions for new cohorts with caution. These are the final external-validation model files, relative to the repository folder:
 
 | Model | File |
 |---|---|
-| Standard external-validation model | `reproducibility/external/runs/cohort/phase2/best_model.pt` |
-| Model also withholding 20 metabolite label sets | `reproducibility/external/runs/cohort_plus_targets/phase2/best_model.pt` |
+| Main model | `reproducibility/external/runs/cohort/phase2/best_model.pt` |
+| Main model, also withholding 20 metabolite label sets | `reproducibility/external/runs/cohort_plus_targets/phase2/best_model.pt` |
+| GAZE with biochemical regularization | `reproducibility/external/regularized/runs/cohort/phase2/best_model.pt` |
+| GAZE with biochemical regularization, also withholding 20 metabolite label sets | `reproducibility/external/regularized/runs/cohort_plus_targets/phase2/best_model.pt` |
 
-The original all-867-sample deployment weights are also public in [GAZE/weights](https://github.com/nrclaudio/GAZE/tree/v0.2.1/weights). They use the earlier implementation and have not been validated with the current `GAZEPredictor` loading workflow.
+`GAZEPredictor.from_release` loads the main model. The checkpoints of GAZE with biochemical regularization are checked by `verify.py --replay` with their own code in `reproducibility/external/regularized/code`.
+
+The original all-867-sample deployment weights are also public in [GAZE/weights](https://github.com/nrclaudio/GAZE/tree/v0.2.2/weights). They use the earlier implementation and have not been validated with the current `GAZEPredictor` loading workflow.
 
 A `.pt` checkpoint contains the trained model weights. Use **`phase2`** for final predictions; `phase1` was used to select training duration. The loading function finds the matching configuration, graph and gene mapping automatically.
 

@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "purpose": "MCR and cross-modal attention ablations of the main model, GAZE with the multi-hop readout.",
+  "roles": {
+    "main": "relational_mcr_multihop",
+    "no_mcr": "relational_attention",
+    "no_attention": "relational_mcr_multihop_no_attention"
+  },
+  "labels": {
+    "main": "GAZE with the multi-hop readout",
+    "no_mcr": "Without MCR",
+    "no_attention": "Without cross-modal attention"
+  },
+  "definitions": {
+    "relational_mcr_multihop": {
+      "description": "Level 4 with 2-hop MCR (extends receptive field)",
+      "config_method": "feature_combo",
+      "config_arg": [
+        "residual_connections",
+        "cross_modal_attention",
+        "mcr_multihop"
+      ],
+      "custom_settings": {
+        "layer_type": "Relational",
+        "structural_loss_weight": 1.0
+      },
+      "training_settings": {
+        "mask_target_smiles": 0.5
+      },
+      "expected_improvement": "Extended receptive field for isolated metabolites via multi-hop attention"
+    },
+    "relational_attention": {
+      "description": "Relational + Residuals + Recursive Cross-Modal Attention",
+      "config_method": "feature_combo",
+      "config_arg": [
+        "residual_connections",
+        "cross_modal_attention"
+      ],
+      "custom_settings": {
+        "layer_type": "Relational",
+        "structural_loss_weight": 1.0
+      },
+      "training_settings": {
+        "mask_target_smiles": 0.5
+      },
+      "expected_improvement": "Layer-wise manifold alignment"
+    },
+    "relational_mcr_multihop_no_attention": {
+      "description": "GAZE with the multi-hop readout, without cross-modal attention",
+      "config_method": "feature_combo",
+      "config_arg": [
+        "residual_connections",
+        "mcr_multihop"
+      ],
+      "custom_settings": {
+        "layer_type": "Relational",
+        "structural_loss_weight": 1.0
+      },
+      "training_settings": {
+        "mask_target_smiles": 0.5
+      }
+    }
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "targets": [
+    {
+      "feature": "cortisol",
+      "node": 3613,
+      "historical_fold": 0,
+      "n_observed": 101
+    },
+    {
+      "feature": "2'-deoxyadenosine",
+      "node": 814,
+      "historical_fold": 1,
+      "n_observed": 18
+    },
+    {
+      "feature": "N(1)-acetylspermine",
+      "node": 3406,
+      "historical_fold": 2,
+      "n_observed": 178
+    },
+    {
+      "feature": "cystine",
+      "node": 1386,
+      "historical_fold": 4,
+      "n_observed": 642
+    },
+    {
+      "feature": "prostaglandin E2",
+      "node": 1221,
+      "historical_fold": 5,
+      "n_observed": 35
+    }
+  ],
+  "new_fits": 44,
+  "reused_fits": 10,
+  "reused": "Seed-42 LOMO fits of relational_mcr_multihop and relational_attention on the five targets, from 20261102_architecture49.",
+  "lomo": "All labels of one target node excluded in BOTH training phases and validation used for epoch selection. Phase2 trains on all867 specimens using only other metabolite labels. Assess held target labels by source study; pooled results are secondary.",
+  "sample": "Whole-source-study sample holdout inside the615 development candidates. Largest original training source selected by sample count then name, independent of model performance. Original renal holdout specimens excluded from both phases. This is one source-study split, not five-fold within-study CV.",
+  "sample_heldout_source": "Cornell_PROSTATE.BatchAdj.hugene20st.gene_symbol.csv",
+  "sample_phase1_counts": {
+    "train": 276,
+    "excluded": 252,
+    "validation": 202,
+    "holdout": 137
+  },
+  "sample_phase2_counts": {
+    "train": 478,
+    "excluded": 252,
+    "holdout": 137
+  },
+  "selection": "Epochs selected by validation prediction MSE (patience 20, at most 300), then a fresh model refitted for that number of epochs.",
+  "initialization": {
+    "rule": "Parameters shared with GAZE with biochemical regularization start from its seed-specific values.",
+    "seed42_reference_parameter_sha256": "4df60138175439e371c4d53f669e1d611f201005c5f7caf532f66a4ba831e2e4",
+    "seed42_main_model_parameter_sha256": "f97869d3953120619a2eab28701079a4c377e05770b635df8b9373181c3027b8"
+  },
+  "summary": "Median per-metabolite Spearman correlation over pooled assessment samples for each seed; ablation minus main model per seed, averaged over the three seeds. No p-values.",
+  "regularization": 0,
+  "max_gpus": 7,
+  "hours_per_fit": 24,
+  "training_gpu_hour_ceiling": 1056,
+  "existing_results_modified": false
+}

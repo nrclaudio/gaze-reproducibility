@@ -1,0 +1,159 @@
+{
+  "baseline_legacy": {
+    "description": "Legacy Homogeneous GNN (No Relational, No Structural Loss)",
+    "config_method": "original_model_config",
+    "expected_improvement": "N/A (Old Reference)"
+  },
+  "relational_core": {
+    "description": "Relational HeteroConv + Structural Loss + 100% Blindfold",
+    "config_method": "feature_combo",
+    "config_arg": [],
+    "custom_settings": {
+      "layer_type": "Relational",
+      "structural_loss_weight": 1.0,
+      "use_residual_connections": false
+    },
+    "training_settings": {
+      "mask_target_smiles": 1.0
+    },
+    "expected_improvement": "Topological dependency via manifold alignment (Pure Graph)"
+  },
+  "relational_core_gpe": {
+    "description": "Level 1 + Graph Positional Encodings (100% Blindfold)",
+    "config_method": "feature_combo",
+    "config_arg": [
+      "graph_positional_encodings"
+    ],
+    "custom_settings": {
+      "layer_type": "Relational",
+      "structural_loss_weight": 1.0,
+      "use_residual_connections": false
+    },
+    "training_settings": {
+      "mask_target_smiles": 1.0
+    },
+    "expected_improvement": "Explicit topology awareness in pure-graph mode (most informative GPE test)"
+  },
+  "relational_residuals": {
+    "description": "Relational + Residuals + LayerNorm + 50% Blindfold",
+    "config_method": "feature_combo",
+    "config_arg": [
+      "residual_connections"
+    ],
+    "custom_settings": {
+      "layer_type": "Relational",
+      "structural_loss_weight": 1.0
+    },
+    "training_settings": {
+      "mask_target_smiles": 0.5
+    },
+    "expected_improvement": "Deeper propagation and stability"
+  },
+  "relational_attention": {
+    "description": "Relational + Residuals + Recursive Cross-Modal Attention",
+    "config_method": "feature_combo",
+    "config_arg": [
+      "residual_connections",
+      "cross_modal_attention"
+    ],
+    "custom_settings": {
+      "layer_type": "Relational",
+      "structural_loss_weight": 1.0
+    },
+    "training_settings": {
+      "mask_target_smiles": 0.5
+    },
+    "expected_improvement": "Layer-wise manifold alignment"
+  },
+  "relational_mcr": {
+    "description": "Relational + Attention + Metabolite-Conditioned Reader",
+    "config_method": "feature_combo",
+    "config_arg": [
+      "residual_connections",
+      "cross_modal_attention",
+      "mcr"
+    ],
+    "custom_settings": {
+      "layer_type": "Relational",
+      "structural_loss_weight": 1.0
+    },
+    "training_settings": {
+      "mask_target_smiles": 0.5
+    },
+    "expected_improvement": "Refined readout using neighbor attention"
+  },
+  "relational_mcr_multihop": {
+    "description": "Level 4 with 2-hop MCR (extends receptive field)",
+    "config_method": "feature_combo",
+    "config_arg": [
+      "residual_connections",
+      "cross_modal_attention",
+      "mcr_multihop"
+    ],
+    "custom_settings": {
+      "layer_type": "Relational",
+      "structural_loss_weight": 1.0
+    },
+    "training_settings": {
+      "mask_target_smiles": 0.5
+    },
+    "expected_improvement": "Extended receptive field for isolated metabolites via multi-hop attention"
+  },
+  "relational_mcr_multihop_gpe": {
+    "description": "Level 4 with 2-hop MCR + Graph Positional Encodings",
+    "config_method": "feature_combo",
+    "config_arg": [
+      "residual_connections",
+      "cross_modal_attention",
+      "mcr_multihop",
+      "graph_positional_encodings"
+    ],
+    "custom_settings": {
+      "layer_type": "Relational",
+      "structural_loss_weight": 1.0
+    },
+    "training_settings": {
+      "mask_target_smiles": 0.5
+    },
+    "expected_improvement": "Combined multi-hop + explicit topology features"
+  },
+  "relational_full": {
+    "description": "Relational + Attention + MCR + Physics Constraints",
+    "config_method": "feature_combo",
+    "config_arg": [
+      "residual_connections",
+      "cross_modal_attention",
+      "mcr",
+      "flux_messages",
+      "mass_balance_projection"
+    ],
+    "custom_settings": {
+      "layer_type": "Relational",
+      "structural_loss_weight": 1.0
+    },
+    "training_settings": {
+      "mask_target_smiles": 0.5
+    },
+    "expected_improvement": "Maximum biophysical realism"
+  },
+  "relational_full_plus": {
+    "description": "Level 5 + GPE + Multi-Hop MCR (everything enabled)",
+    "config_method": "feature_combo",
+    "config_arg": [
+      "residual_connections",
+      "cross_modal_attention",
+      "mcr_multihop",
+      "graph_positional_encodings",
+      "flux_messages",
+      "mass_balance_projection"
+    ],
+    "custom_settings": {
+      "layer_type": "Relational",
+      "structural_loss_weight": 1.0
+    },
+    "training_settings": {
+      "mask_target_smiles": 0.5
+    },
+    "expected_improvement": "Full stack with extended receptive field and explicit topology"
+  }
+}

@@ -2,7 +2,7 @@
 from pathlib import Path
 import argparse,json,shutil
 p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('--experiment',choices=['lomo36','lomo10','lomo3','unitedmet49'],required=True)
+p.add_argument('--experiment',choices=['architecture49','multihop_regularized','multihop_main','multihop_ablation','lomo36','lomo10','lomo3','unitedmet49'],required=True)
 p.add_argument('--output',type=Path,required=True)
 a=p.parse_args();src=Path(__file__).resolve().parent/'experiments'/a.experiment
 manifest=json.loads((src/'manifest.json').read_text())

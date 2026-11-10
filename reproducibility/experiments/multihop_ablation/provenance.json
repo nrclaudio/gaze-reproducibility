@@ -1,0 +1,6 @@
+{
+  "architecture_run_manifest_sha256": "cce2568d468e51357265ac91d99425d73066e879927436ef42b1398e7239de3e",
+  "ablation_run_manifest_sha256": "ad97327a779bb1befb9a1b16a5ee92b457a5bd5a7ceb7ed052df0cc320938871",
+  "architecture_summary_sha256": "39b3abb8d20006e5fe615880bb141d0a0cafec9571f2f7c80b2e319a2223cddc",
+  "added_definition": "relational_mcr_multihop_no_attention: relational_mcr_multihop without cross_modal_attention"
+}
