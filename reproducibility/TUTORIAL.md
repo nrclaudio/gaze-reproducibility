@@ -12,7 +12,7 @@ Steps 1–3 run on a computer with Python 3.12 and Git. They do not require ALIC
 For a new copy, run:
 
 ```bash
-git clone --branch v2026.11.11 https://github.com/nrclaudio/gaze-reproducibility.git
+git clone --branch v2026.12.07 https://github.com/nrclaudio/gaze-reproducibility.git
 cd gaze-reproducibility
 python3.12 -m venv .venv
 source .venv/bin/activate
@@ -58,13 +58,15 @@ At the end, it prints the checks and saves them in **`verification.json`**, in t
 | UnitedMet median correlation on the same 49 targets; targets where GAZE is higher | approximately 0.115; 39 |
 | Main-model ablations (Tables 3 and 4): fits, per-seed summaries | 54, 18 |
 | Five-fold cross-validation: samples predicted once, scored metabolites, pathways | 867, 311, 75 |
+| Enzyme–metabolite pairs (Section 3.2, Figure 2): pairs, pairs with a stronger link in the predictions, Spearman across pairs | 2,701, 1,821, approximately 0.91 |
+| RIPTiDe flux (Section 3.6): matched reactions active per sample (median), reactions scored per fold | 102 of 1,314; 164–168 |
 | Main model, RC18 and RC20: median Spearman correlation | approximately −0.0004 and 0.033 |
 | GAZE with biochemical regularization: fits, median LOMO Spearman correlation | 170, approximately 0.523 |
 | Sample/model combinations checked using the supplied weights | 12 for each of the two models |
 
-The report lists these under `main_model`, `table2_*`, `main_model_ablation_*`, `cross_validation_*` and `regularized_model`. A successful run reaches the final report without a traceback. The calculation uses the supplied predictions; it does not repeat the training fits. The model check uses the released external-validation models. Individual GAZE LOMO weights are not in the archive.
+The report lists these under `main_model`, `table2_*`, `main_model_ablation_*`, `cross_validation_*`, `enzyme_pairs`, `riptide_activity` and `regularized_model`. A successful run reaches the final report without a traceback. The calculation uses the supplied predictions; it does not repeat the training fits. The model check uses the released external-validation models. Individual GAZE LOMO weights are not in the archive.
 
-**You can stop here if your aim is to check the reported results.** The numerical tables behind the figures are in `reproducibility/manuscript_data/`.
+**You can stop here if your aim is to check the reported results.** The numerical tables behind the figures are in `reproducibility/manuscript_data/`; `python reproducibility/enzyme_pairs.py --output DIR` rewrites the enzyme–metabolite tables from the saved predictions.
 
 ## 4. Optional: make predictions using a trained model
 

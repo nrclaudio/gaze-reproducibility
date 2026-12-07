@@ -150,6 +150,47 @@ def pathways():
  return dict(cross_validation_samples=int(seen.sum()),scored_metabolites=len(scored),eligible_pathways=len(pathways),
              pathway_mean_spearman_range=[float(pathways.mean_spearman.min()),float(pathways.mean_spearman.max())])
 
+def same(frame,saved,name):
+ """A recomputed table equals the released one: same rows and columns, numbers to 1e-12."""
+ assert list(frame.columns)==list(saved.columns) and len(frame)==len(saved),name
+ for c in frame.columns:
+  if pd.api.types.is_numeric_dtype(saved[c]) and not pd.api.types.is_bool_dtype(saved[c]):
+   assert np.allclose(frame[c].to_numpy(float),saved[c].to_numpy(float),atol=1e-12,equal_nan=True),(name,c)
+  else:assert (frame[c].astype(str).to_numpy()==saved[c].astype(str).to_numpy()).all(),(name,c)
+
+def enzyme_pairs():
+ """Direct enzyme-metabolite pairs from the main model's five-fold predictions (Section 3.2, Figure 2B-D)."""
+ sys.path.insert(0,str(ROOT))
+ try:
+  import enzyme_pairs as E
+  tables=E.compute()
+ finally:sys.path.remove(str(ROOT))
+ for name,frame in tables.items():same(frame,pd.read_csv(DATA/name),name)
+ pairs=tables['biology_enzyme_metabolite_pairs.csv'];m=tables['biology_metabolite_gene_links.csv'].set_index('feature')
+ m['accuracy']=pd.read_csv(DATA/'biology_per_metabolite.csv').set_index('feature').spearman.reindex(m.index)
+ weaker=m.median_predicted_rho.abs()<m.median_measured_rho.abs()
+ count=lambda mask:[int(weaker[mask].sum()),int(mask.sum())]
+ eligible=pd.read_csv(DATA/'biology_pathway_summary.csv').query('eligible')[['pathway']]
+ links=eligible.merge(tables['biology_pathway_gene_links.csv'],on='pathway')
+ named=pairs[pairs.named_example].set_index('gene')
+ return dict(enzyme_metabolite_pairs=len(pairs),predicted_stronger=int(pairs.predicted_stronger.sum()),
+             across_pairs_spearman=float(spearmanr(pairs.expression_measured_rho,pairs.expression_predicted_rho).statistic),
+             metabolites_with_pairs=len(m),weaker_in_predictions=int(weaker.sum()),
+             weaker_poorly_predicted=count(m.accuracy<=.2),weaker_measured_in_at_most_two_studies=count(m.studies<=2),
+             pathways_median_difference_below_0_1=[int((links.median_difference.abs()<.1).sum()),len(links)],
+             named_pairs={g:[round(float(r.expression_measured_rho),3),round(float(r.expression_predicted_rho),3)] for g,r in named.iterrows()})
+
+def riptide():
+ """RIPTiDe flux activity over the 1,314 matched reactions (Section 3.6), from the released flux profiles."""
+ z=np.load(DATA/'riptide_matched_flux.npz');flux=z['flux'].copy();flux[np.abs(flux)<1e-6]=0;active=(flux!=0).sum(1)
+ record=dict(samples=len(flux),matched_reactions=flux.shape[1],active_per_sample_median=int(np.median(active)),
+             active_per_sample_min=int(active.min()),active_per_sample_max=int(active.max()),
+             zero_in_all_samples=int((flux==0).all(0).sum()),
+             scored_per_fold=[int(((flux[z['fold']==k]!=0).any(0)).sum()) for k in range(5)],scored_reactions=int((flux!=0).any(0).sum()))
+ saved=json.loads((DATA/'riptide_activity.json').read_text())
+ assert all(saved[k]==v for k,v in record.items()),record
+ return record
+
 def replay(model):
  """Rerun the two external-validation checkpoints of one model on CPU for three samples per cohort."""
  import torch
@@ -183,6 +224,7 @@ def replay(model):
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--replay',action='store_true');p.add_argument('--output',type=Path);a=p.parse_args()
  report=dict(files_verified=verify_files(),**architecture(),**ablations(),**pathways(),
+             enzyme_pairs=enzyme_pairs(),riptide_activity=riptide(),
              main_model_external_median_spearman=external(ROOT/'external/runs'),regularized_model=regularized())
  if a.replay:report['checkpoint_replay']=dict(main_model=replay('main'),regularized_model=replay('regularized'))
  print(json.dumps(report,indent=2))

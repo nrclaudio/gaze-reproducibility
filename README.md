@@ -4,14 +4,14 @@ GAZE (Graph Attention for Zero-shot metabolite Estimation) predicts relative met
 
 ## Start here
 
-Use [v2026.11.11](https://github.com/nrclaudio/gaze-reproducibility/releases/tag/v2026.11.11) and start with the [step-by-step tutorial](https://github.com/nrclaudio/gaze-reproducibility/blob/main/reproducibility/TUTORIAL.md). The release provides the compatible processed CAMP inputs, graph, gene mapping, sample splits, target lists, configurations, saved predictions, and the external-validation checkpoints of the main model and of GAZE with biochemical regularization. It includes the exact training implementations for the 49-metabolite architecture comparison, three-seed component ablations, five-fold cross-validation and RC18/RC20 evaluation, plus the matched UnitedMet LOMO code and posterior outputs.
+Use [v2026.12.07](https://github.com/nrclaudio/gaze-reproducibility/releases/tag/v2026.12.07) and start with the [step-by-step tutorial](https://github.com/nrclaudio/gaze-reproducibility/blob/main/reproducibility/TUTORIAL.md). The release provides the compatible processed CAMP inputs, graph, gene mapping, sample splits, target lists, configurations, saved predictions, and the external-validation checkpoints of the main model and of GAZE with biochemical regularization. It includes the exact training implementations for the 49-metabolite architecture comparison, three-seed component ablations, five-fold cross-validation and RC18/RC20 evaluation, plus the matched UnitedMet LOMO code and posterior outputs.
 
 The tutorial explains what each command does and what output to expect. Its main route is **download the files → check the reported results → optionally make predictions with a trained model**. Retraining is documented separately.
 
 ```bash
 git clone https://github.com/nrclaudio/gaze-reproducibility.git
 cd gaze-reproducibility
-git checkout v2026.11.11
+git checkout v2026.12.07
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements-release.txt
@@ -19,7 +19,7 @@ python reproducibility/download.py
 python reproducibility/verify.py --replay --output verification.json
 ```
 
-Expected main checks: 11 configurations and 490 fits in the architecture comparison; main model on 49 LOMO targets, median Spearman 0.5713309367, median R² 0.4905117750, UnitedMet median 0.1153929657 with GAZE higher on 39/49 targets; 54 main-model ablation fits; 867 samples in five-fold cross-validation; 170 fits of GAZE with biochemical regularization; CPU replay of 12 sample/checkpoint combinations for each model. The replay checks the released external checkpoints, not all LOMO weights. GAZE's per-target LOMO checkpoints are not included in this release; the corresponding predictions, hashes, configurations and retraining code are included.
+Expected main checks: 11 configurations and 490 fits in the architecture comparison; main model on 49 LOMO targets, median Spearman 0.5713309367, median R² 0.4905117750, UnitedMet median 0.1153929657 with GAZE higher on 39/49 targets; 54 main-model ablation fits; 867 samples in five-fold cross-validation; 2,701 direct enzyme–metabolite pairs, of which 1,821 correlate more strongly with gene expression in the predictions (Spearman 0.91 across pairs); RIPTiDe activity in a median of 102 of 1,314 matched reactions; 170 fits of GAZE with biochemical regularization; CPU replay of 12 sample/checkpoint combinations for each model. The replay checks the released external checkpoints, not all LOMO weights. GAZE's per-target LOMO checkpoints are not included in this release; the corresponding predictions, hashes, configurations and retraining code are included.
 
 The [GAZE inference package](https://github.com/nrclaudio/GAZE) supplies `GAZEPredictor`, using the same implementation and preprocessing as these checkpoints.
 
